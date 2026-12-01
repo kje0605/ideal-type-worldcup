@@ -1,0 +1,512 @@
+@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Press+Start+2P&display=swap');
+
+/* =========================
+   기본 설정
+========================= */
+
+:root {
+  --bg: #17152c;
+  --purple: #8c83f6;
+  --pink: #ff83b8;
+  --orange: #ff986b;
+  --yellow: #ffe27a;
+  --mint: #8be8d0;
+  --white: #fffaf2;
+  --dark: #25213f;
+  --border: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Jua', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =========================
+   배경 장식
+========================= */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    radial-gradient(var(--purple) 1px, transparent 1px),
+    radial-gradient(var(--pink) 1px, transparent 1px);
+  background-size: 35px 35px, 55px 55px;
+  background-position: 0 0, 20px 20px;
+  opacity: 0.15;
+}
+
+/* =========================
+   헤더
+========================= */
+
+header {
+  width: 100%;
+  padding: 22px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid rgba(255,255,255,0.15);
+}
+
+.logo {
+  font-family: 'Press Start 2P', cursive;
+  color: var(--yellow);
+  font-size: 18px;
+  text-shadow: 3px 3px var(--pink);
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  font-size: 18px;
+  transition: 0.2s;
+}
+
+nav a:hover {
+  color: var(--yellow);
+  transform: translateY(-3px);
+}
+
+/* =========================
+   공통 컨테이너
+========================= */
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+section {
+  padding: 70px 0;
+  text-align: center;
+}
+
+.section-title {
+  font-family: 'Black Han Sans', sans-serif;
+  font-size: 42px;
+  margin-bottom: 15px;
+  color: var(--yellow);
+  text-shadow: 4px 4px var(--pink);
+}
+
+.section-subtitle {
+  font-size: 19px;
+  color: #d5d0ef;
+  margin-bottom: 40px;
+}
+
+/* =========================
+   메인 화면
+========================= */
+
+.hero {
+  padding: 100px 20px 60px;
+}
+
+.hero h1 {
+  font-family: 'Black Han Sans', sans-serif;
+  font-size: clamp(42px, 7vw, 75px);
+  line-height: 1.2;
+  color: var(--yellow);
+  text-shadow:
+    5px 5px var(--pink),
+    9px 9px var(--purple);
+  margin-bottom: 25px;
+}
+
+.hero p {
+  font-size: 22px;
+  color: #e4defb;
+  margin-bottom: 35px;
+}
+
+.hero-highlight {
+  color: var(--pink);
+}
+
+/* =========================
+   버튼
+========================= */
+
+.main-button,
+.start-button {
+  background: var(--pink);
+  color: var(--dark);
+  padding: 17px 38px;
+  border: 3px solid var(--white);
+  border-radius: 14px;
+  font-size: 23px;
+  box-shadow: 0 7px 0 #b84f87;
+  transition: 0.2s;
+}
+
+.main-button:hover,
+.start-button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 0 #b84f87;
+}
+
+.main-button:active,
+.start-button:active {
+  transform: translateY(4px);
+  box-shadow: 0 3px 0 #b84f87;
+}
+
+/* =========================
+   카테고리 카드
+========================= */
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.category-card {
+  background: var(--dark);
+  border: 3px solid var(--white);
+  border-radius: 25px;
+  padding: 35px 25px;
+  box-shadow: 7px 7px 0 var(--purple);
+  transition: 0.25s;
+  cursor: pointer;
+}
+
+.category-card:hover {
+  transform: translateY(-10px) rotate(-1deg);
+  box-shadow: 10px 13px 0 var(--pink);
+}
+
+.category-card h3 {
+  font-family: 'Black Han Sans', sans-serif;
+  font-size: 30px;
+  margin: 20px 0 10px;
+  color: var(--yellow);
+}
+
+.category-card p {
+  font-size: 18px;
+  color: #d8d3ed;
+}
+
+.category-icon {
+  font-size: 65px;
+}
+
+/* =========================
+   게임 설정 화면
+========================= */
+
+.setup-box {
+  background: var(--dark);
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 40px;
+  border: 3px solid var(--white);
+  border-radius: 25px;
+  box-shadow: 8px 8px 0 var(--purple);
+}
+
+.setup-box h2 {
+  font-family: 'Black Han Sans', sans-serif;
+  font-size: 35px;
+  color: var(--yellow);
+  margin-bottom: 30px;
+}
+
+.round-options {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 35px;
+}
+
+.round-button {
+  background: #393458;
+  color: white;
+  border: 2px solid white;
+  border-radius: 12px;
+  padding: 15px 25px;
+  font-size: 20px;
+  transition: 0.2s;
+}
+
+.round-button:hover,
+.round-button.active {
+  background: var(--purple);
+  color: white;
+  transform: translateY(-4px);
+  box-shadow: 0 5px 0 #5146a6;
+}
+
+/* =========================
+   대결 화면
+========================= */
+
+.game-info {
+  margin-bottom: 30px;
+}
+
+.game-info h2 {
+  font-family: 'Black Han Sans', sans-serif;
+  color: var(--yellow);
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.progress-container {
+  width: 100%;
+  max-width: 600px;
+  height: 15px;
+  background: #393458;
+  border: 2px solid white;
+  border-radius: 20px;
+  margin: 20px auto;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(
+    90deg,
+    var(--pink),
+    var(--orange),
+    var(--yellow)
+  );
+  transition: width 0.4s;
+}
+
+.match-container {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.candidate-card {
+  background: var(--dark);
+  border: 3px solid white;
+  border-radius: 25px;
+  padding: 25px;
+  cursor: pointer;
+  transition: 0.25s;
+  box-shadow: 6px 6px 0 var(--purple);
+}
+
+.candidate-card:hover {
+  transform: scale(1.04) rotate(-1deg);
+  border-color: var(--yellow);
+  box-shadow: 8px 8px 0 var(--pink);
+}
+
+.candidate-visual {
+  width: 100%;
+  min-height: 180px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #393458;
+  border-radius: 18px;
+  margin-bottom: 20px;
+}
+
+.art-emoji {
+  font-size: 100px;
+}
+
+.candidate-card h3 {
+  font-size: 25px;
+  color: var(--white);
+}
+
+.vs {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 30px;
+  color: var(--pink);
+  text-shadow: 3px 3px var(--yellow);
+  animation: pulse 1s infinite alternate;
+}
+
+/* =========================
+   결과 화면
+========================= */
+
+.result-box {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 40px;
+  background: var(--dark);
+  border: 3px solid white;
+  border-radius: 25px;
+  box-shadow: 8px 8px 0 var(--pink);
+}
+
+.result-box h2 {
+  font-family: 'Black Han Sans', sans-serif;
+  color: var(--yellow);
+  font-size: 42px;
+  margin-bottom: 25px;
+}
+
+.winner-visual {
+  font-size: 120px;
+  margin: 20px 0;
+}
+
+.winner-name {
+  font-family: 'Black Han Sans', sans-serif;
+  font-size: 35px;
+  color: var(--pink);
+  margin-bottom: 30px;
+}
+
+.restart-button {
+  background: var(--mint);
+  color: var(--dark);
+  border: 3px solid white;
+  border-radius: 12px;
+  padding: 15px 30px;
+  font-size: 21px;
+  box-shadow: 0 6px 0 #4caa91;
+  transition: 0.2s;
+}
+
+.restart-button:hover {
+  transform: translateY(-4px);
+}
+
+/* =========================
+   푸터
+========================= */
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  color: #aaa3cb;
+  border-top: 2px solid rgba(255,255,255,0.15);
+  font-size: 15px;
+}
+
+/* =========================
+   애니메이션
+========================= */
+
+@keyframes pulse {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   반응형 모바일
+========================= */
+
+@media (max-width: 700px) {
+  header {
+    padding: 18px 5%;
+  }
+
+  .logo {
+    font-size: 13px;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 15px;
+  }
+
+  .hero {
+    padding: 70px 15px 40px;
+  }
+
+  .hero p {
+    font-size: 18px;
+  }
+
+  .section-title {
+    font-size: 32px;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .match-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .vs {
+    font-size: 22px;
+  }
+
+  .candidate-visual {
+    min-height: 130px;
+  }
+
+  .art-emoji {
+    font-size: 75px;
+  }
+
+  .setup-box,
+  .result-box {
+    padding: 25px 18px;
+  }
+
+  .candidate-card h3 {
+    font-size: 21px;
+  }
+}
