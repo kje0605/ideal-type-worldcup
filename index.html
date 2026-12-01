@@ -226,7 +226,13 @@
     function startGame() {
       const pool = shuffleArray(datasets[currentCategory])
         .slice(0, selectedRound)
-        .map(item => ({ emoji: item[0], name: item[1] }));
+        .map(item => ({
+  emoji: item[0],
+  name: item[1],
+  image: currentCategory === "team"
+    ? `images/team${String(datasets.team.indexOf(item) + 1).padStart(2, "0")}.png`
+    : null
+}));
 
       currentRoundItems = pool;
       nextRoundItems = [];
@@ -245,9 +251,13 @@
       const a = currentRoundItems[matchIndex * 2];
       const b = currentRoundItems[matchIndex * 2 + 1];
 
-      document.getElementById("visualA").textContent = a.emoji;
+      document.getElementById("visualA").innerHTML =
+  a.image ? `<img src="${a.image}" alt="${a.name}">` : a.emoji;
+
       document.getElementById("nameA").textContent = a.name;
-      document.getElementById("visualB").textContent = b.emoji;
+      document.getElementById("visualB").innerHTML =
+  b.image ? `<img src="${b.image}" alt="${b.name}">` : b.emoji;
+
       document.getElementById("nameB").textContent = b.name;
 
       document.getElementById("matchLabel").textContent = `${matchIndex + 1} / ${totalMatches}`;
