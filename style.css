@@ -1,463 +1,495 @@
-@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Press+Start+2P&display=swap');
-
-/* =========================
-   기본 설정
-========================= */
-
 :root {
   --bg: #17152c;
+  --panel: #24213f;
   --purple: #8c83f6;
   --pink: #ff83b8;
   --orange: #ff986b;
   --yellow: #ffe27a;
   --mint: #8be8d0;
-  --white: #fffaf2;
-  --dark: #25213f;
-  --border: #ffffff;
+  --white: #fff;
+  --muted: #c9b9e8;
 }
 
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
 body {
-  background: var(--bg);
-  color: var(--white);
-  font-family: 'Jua', sans-serif;
+  margin: 0;
   min-height: 100vh;
+  color: var(--white);
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+  background-size: 22px 22px;
+  font-family: "Jua", sans-serif;
   overflow-x: hidden;
 }
 
 button {
-  font-family: inherit;
+  font: inherit;
   cursor: pointer;
-  border: none;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-/* =========================
-   배경 장식
-========================= */
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background-image:
-    radial-gradient(var(--purple) 1px, transparent 1px),
-    radial-gradient(var(--pink) 1px, transparent 1px);
-  background-size: 35px 35px, 55px 55px;
-  background-position: 0 0, 20px 20px;
-  opacity: 0.15;
-}
-
-/* =========================
-   헤더
-========================= */
-
-header {
-  width: 100%;
-  padding: 22px 8%;
+/* HEADER */
+.site-header {
+  width: min(1120px, calc(100% - 40px));
+  margin: 22px auto 0;
+  padding: 14px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 2px solid rgba(255,255,255,0.15);
+  background: rgba(36, 33, 63, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.18);
 }
 
 .logo {
-  font-family: 'Press Start 2P', cursive;
   color: var(--yellow);
-  font-size: 18px;
-  text-shadow: 3px 3px var(--pink);
+  text-decoration: none;
+  font-family: "Press Start 2P", monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  text-shadow: 3px 3px 0 #744bd0;
 }
 
 nav {
   display: flex;
-  gap: 25px;
+  gap: 20px;
 }
 
 nav a {
-  font-size: 18px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 16px;
   transition: 0.2s;
 }
 
 nav a:hover {
   color: var(--yellow);
-  transform: translateY(-3px);
 }
 
-/* =========================
-   공통 컨테이너
-========================= */
-
-.container {
-  width: 90%;
-  max-width: 1100px;
-  margin: 0 auto;
+main {
+  width: min(1120px, calc(100% - 40px));
+  margin: auto;
 }
 
-section {
-  padding: 70px 0;
-  text-align: center;
-}
-
-.section-title {
-  font-family: 'Black Han Sans', sans-serif;
-  font-size: 42px;
-  margin-bottom: 15px;
-  color: var(--yellow);
-  text-shadow: 4px 4px var(--pink);
-}
-
-.section-subtitle {
-  font-size: 19px;
-  color: #d5d0ef;
-  margin-bottom: 40px;
-}
-
-/* =========================
-   메인 화면
-========================= */
-
+/* HERO */
 .hero {
-  padding: 100px 20px 60px;
+  text-align: center;
+  padding: 76px 0 38px;
+  position: relative;
 }
 
-.hero h1 {
-  font-family: 'Black Han Sans', sans-serif;
-  font-size: clamp(42px, 7vw, 75px);
-  line-height: 1.2;
+.eyebrow {
+  display: inline-block;
+  padding: 8px 13px;
+  color: var(--bg);
+  background: var(--mint);
+  border: 2px solid #ffffff;
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 #4a3e80;
+  font-size: 13px;
+  transform: rotate(-2deg);
+}
+
+h1 {
+  margin: 27px 0 12px;
+  font-family: "Black Han Sans", sans-serif;
+  font-size: clamp(42px, 8vw, 82px);
+  line-height: 1.12;
+  text-shadow: 5px 5px 0 #654fc1;
+}
+
+h1 span {
   color: var(--yellow);
-  text-shadow:
-    5px 5px var(--pink),
-    9px 9px var(--purple);
-  margin-bottom: 25px;
 }
 
 .hero p {
-  font-size: 22px;
-  color: #e4defb;
-  margin-bottom: 35px;
+  color: var(--muted);
+  font-size: 20px;
 }
 
-.hero-highlight {
+.spark {
+  position: absolute;
+  font-size: 30px;
+  animation: float 2.8s ease-in-out infinite;
+}
+
+.spark.one {
+  left: 10%;
+  top: 45%;
   color: var(--pink);
 }
 
-/* =========================
-   버튼
-========================= */
-
-.main-button,
-.start-button {
-  background: var(--pink);
-  color: var(--dark);
-  padding: 17px 38px;
-  border: 3px solid var(--white);
-  border-radius: 14px;
-  font-size: 23px;
-  box-shadow: 0 7px 0 #b84f87;
-  transition: 0.2s;
+.spark.two {
+  right: 11%;
+  top: 28%;
+  color: var(--yellow);
+  animation-delay: 0.7s;
 }
 
-.main-button:hover,
-.start-button:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 0 #b84f87;
+.spark.three {
+  right: 22%;
+  bottom: 4%;
+  color: var(--mint);
+  animation-delay: 1.2s;
 }
 
-.main-button:active,
-.start-button:active {
-  transform: translateY(4px);
-  box-shadow: 0 3px 0 #b84f87;
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(10deg);
+  }
 }
 
-/* =========================
-   카테고리 카드
-========================= */
+/* SECTION */
+.section-heading {
+  text-align: center;
+  margin: 22px 0 24px;
+}
 
-.category-grid {
+.section-heading h2 {
+  font-family: "Black Han Sans", sans-serif;
+  font-size: 34px;
+  margin: 0 0 7px;
+}
+
+.section-heading p {
+  color: var(--muted);
+}
+
+/* GAME CARDS */
+.game-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 30px;
-  margin-top: 40px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding-bottom: 58px;
 }
 
-.category-card {
-  background: var(--dark);
-  border: 3px solid var(--white);
-  border-radius: 25px;
-  padding: 35px 25px;
-  box-shadow: 7px 7px 0 var(--purple);
-  transition: 0.25s;
-  cursor: pointer;
-}
-
-.category-card:hover {
-  transform: translateY(-10px) rotate(-1deg);
-  box-shadow: 10px 13px 0 var(--pink);
-}
-
-.category-card h3 {
-  font-family: 'Black Han Sans', sans-serif;
-  font-size: 30px;
-  margin: 20px 0 10px;
-  color: var(--yellow);
-}
-
-.category-card p {
-  font-size: 18px;
-  color: #d8d3ed;
-}
-
-.category-icon {
-  font-size: 65px;
-}
-
-/* =========================
-   게임 설정 화면
-========================= */
-
-.setup-box {
-  background: var(--dark);
-  max-width: 650px;
-  margin: 0 auto;
-  padding: 40px;
-  border: 3px solid var(--white);
-  border-radius: 25px;
-  box-shadow: 8px 8px 0 var(--purple);
-}
-
-.setup-box h2 {
-  font-family: 'Black Han Sans', sans-serif;
-  font-size: 35px;
-  color: var(--yellow);
-  margin-bottom: 30px;
-}
-
-.round-options {
-  display: flex;
-  justify-content: center;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin-bottom: 35px;
-}
-
-.round-button {
-  background: #393458;
-  color: white;
-  border: 2px solid white;
-  border-radius: 12px;
-  padding: 15px 25px;
-  font-size: 20px;
-  transition: 0.2s;
-}
-
-.round-button:hover,
-.round-button.active {
-  background: var(--purple);
-  color: white;
-  transform: translateY(-4px);
-  box-shadow: 0 5px 0 #5146a6;
-}
-
-/* =========================
-   대결 화면
-========================= */
-
-.game-info {
-  margin-bottom: 30px;
-}
-
-.game-info h2 {
-  font-family: 'Black Han Sans', sans-serif;
-  color: var(--yellow);
-  font-size: 35px;
-  margin-bottom: 15px;
-}
-
-.progress-container {
-  width: 100%;
-  max-width: 600px;
-  height: 15px;
-  background: #393458;
-  border: 2px solid white;
-  border-radius: 20px;
-  margin: 20px auto;
+.game-card {
+  position: relative;
   overflow: hidden;
-}
-
-.progress-bar {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(
-    90deg,
-    var(--pink),
-    var(--orange),
-    var(--yellow)
-  );
-  transition: width 0.4s;
-}
-
-.match-container {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 25px;
-  margin-top: 40px;
-}
-
-.candidate-card {
-  background: var(--dark);
-  border: 3px solid white;
   border-radius: 25px;
-  padding: 25px;
-  cursor: pointer;
-  transition: 0.25s;
-  box-shadow: 6px 6px 0 var(--purple);
+  padding: 18px;
+  color: #261b38;
+  box-shadow: 0 9px 0 rgba(0, 0, 0, 0.25), 0 16px 30px rgba(0, 0, 0, 0.22);
+  transition: 0.22s;
+  border: 3px solid rgba(255, 255, 255, 0.85);
 }
 
-.candidate-card:hover {
-  transform: scale(1.04) rotate(-1deg);
-  border-color: var(--yellow);
-  box-shadow: 8px 8px 0 var(--pink);
+.game-card:hover {
+  transform: translateY(-8px) scale(1.015);
 }
 
-.candidate-visual {
-  width: 100%;
-  min-height: 180px;
+.food-card {
+  background: linear-gradient(145deg, #ffb17d, #ff83b8);
+}
+
+.team-card {
+  background: linear-gradient(145deg, #a79fff, #7d8df6);
+}
+
+.card-top {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  background: #393458;
+}
+
+.tag {
+  font-size: 12px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.card-number {
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.art {
+  height: 220px;
+  margin: 16px 0;
+  border: 3px solid rgba(255, 255, 255, 0.85);
   border-radius: 18px;
-  margin-bottom: 20px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.22);
 }
 
 .art-emoji {
   font-size: 100px;
+  filter: drop-shadow(5px 7px 0 rgba(60, 35, 70, 0.18));
+  transition: 0.25s;
 }
 
-.candidate-card h3 {
-  font-size: 25px;
-  color: var(--white);
+.game-card:hover .art-emoji {
+  transform: scale(1.12) rotate(-5deg);
 }
 
-.vs {
-  font-family: 'Press Start 2P', cursive;
-  font-size: 30px;
-  color: var(--pink);
-  text-shadow: 3px 3px var(--yellow);
-  animation: pulse 1s infinite alternate;
-}
-
-/* =========================
-   결과 화면
-========================= */
-
-.result-box {
-  max-width: 700px;
-  margin: 0 auto;
-  padding: 40px;
-  background: var(--dark);
-  border: 3px solid white;
-  border-radius: 25px;
-  box-shadow: 8px 8px 0 var(--pink);
-}
-
-.result-box h2 {
-  font-family: 'Black Han Sans', sans-serif;
-  color: var(--yellow);
-  font-size: 42px;
-  margin-bottom: 25px;
-}
-
-.winner-visual {
-  font-size: 120px;
-  margin: 20px 0;
-}
-
-.winner-name {
-  font-family: 'Black Han Sans', sans-serif;
+.card-title {
+  font-family: "Black Han Sans", sans-serif;
   font-size: 35px;
-  color: var(--pink);
-  margin-bottom: 30px;
+  margin: 0;
 }
 
-.restart-button {
-  background: var(--mint);
-  color: var(--dark);
-  border: 3px solid white;
+.card-desc {
+  margin: 5px 0 18px;
+  font-size: 16px;
+}
+
+.play-button {
+  width: 100%;
+  color: #ffffff;
+  background: #29213f;
+  border: 0;
   border-radius: 12px;
-  padding: 15px 30px;
-  font-size: 21px;
-  box-shadow: 0 6px 0 #4caa91;
+  padding: 13px 18px;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25);
   transition: 0.2s;
 }
 
-.restart-button:hover {
-  transform: translateY(-4px);
+.play-button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.1);
 }
 
-/* =========================
-   푸터
-========================= */
-
-footer {
+.mini-note {
   text-align: center;
-  padding: 30px 15px;
-  color: #aaa3cb;
-  border-top: 2px solid rgba(255,255,255,0.15);
-  font-size: 15px;
+  color: var(--muted);
+  font-size: 13px;
+  padding-bottom: 42px;
 }
 
-/* =========================
-   애니메이션
-========================= */
+/* GAME SCREENS */
+.game-screen {
+  display: none;
+  padding: 54px 0 80px;
+  min-height: 70vh;
+}
 
-@keyframes pulse {
+.game-screen.active {
+  display: block;
+}
+
+.screen-panel {
+  width: min(850px, 100%);
+  margin: auto;
+  padding: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  background: rgba(36, 33, 63, 0.96);
+  box-shadow: 0 9px 0 rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+.screen-title {
+  font-family: "Black Han Sans", sans-serif;
+  font-size: clamp(30px, 5vw, 46px);
+  margin: 0 0 10px;
+}
+
+.screen-subtitle {
+  color: var(--muted);
+  margin: 0 0 28px;
+}
+
+/* ROUND BUTTONS */
+.round-options {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+
+.round-button {
+  min-width: 105px;
+  color: #ffffff;
+  background: #37315e;
+  border: 2px solid #6b60aa;
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+
+.round-button.selected {
+  color: #2b2143;
+  background: var(--yellow);
+  border-color: #ffffff;
+  box-shadow: 0 5px 0 #9b7c35;
+}
+
+.primary-button,
+.secondary-button {
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 18px;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.primary-button {
+  color: #261b38;
+  background: var(--yellow);
+  box-shadow: 0 5px 0 #9b7c35;
+}
+
+.secondary-button {
+  color: #ffffff;
+  background: #51477e;
+  box-shadow: 0 5px 0 #30294f;
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+  transform: translateY(-3px);
+}
+
+.back-button {
+  display: inline-block;
+  margin-top: 22px;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+}
+
+/* PROGRESS BAR */
+.progress-wrap {
+  margin: 20px auto 28px;
+  max-width: 550px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.progress-track {
+  height: 12px;
+  background: #131126;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--pink), var(--yellow));
+  transition: width 0.3s;
+}
+
+/* VS BATTLE */
+.battle-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 18px;
+}
+
+.candidate {
+  min-width: 0;
+  padding: 12px;
+  background: #302b52;
+  color: #ffffff;
+  border: 2px solid #62588f;
+  border-radius: 18px;
+  transition: 0.2s;
+}
+
+.candidate:hover {
+  transform: translateY(-5px);
+  border-color: var(--yellow);
+}
+
+.candidate-visual {
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 90px;
+}
+
+.candidate-name {
+  display: block;
+  margin: 13px 0 5px;
+  font-size: 20px;
+}
+
+.choose-hint {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.vs {
+  font-family: "Press Start 2P", monospace;
+  color: var(--pink);
+  font-size: 25px;
+  text-shadow: 3px 3px 0 #694b9d;
+}
+
+/* RESULT */
+.winner-emoji {
+  font-size: 150px;
+  margin: 20px 0 8px;
+  animation: winnerPop 0.65s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+@keyframes winnerPop {
   from {
-    transform: scale(1);
+    transform: scale(0.3) rotate(-20deg);
+    opacity: 0;
   }
-
   to {
-    transform: scale(1.15);
+    transform: scale(1) rotate(0);
+    opacity: 1;
   }
 }
 
-@keyframes float {
-  0% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-10px);
-  }
-
-  100% {
-    transform: translateY(0);
-  }
+.winner-name {
+  font-family: "Black Han Sans", sans-serif;
+  font-size: 50px;
+  color: var(--yellow);
+  margin: 0 0 8px;
 }
 
-/* =========================
-   반응형 모바일
-========================= */
+.result-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
 
-@media (max-width: 700px) {
-  header {
-    padding: 18px 5%;
-  }
+/* FOOTER */
+footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  text-align: center;
+  padding: 25px 15px 32px;
+  color: #9589bd;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
 
-  .logo {
-    font-size: 13px;
+.hidden {
+  display: none !important;
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+  .site-header {
+    width: calc(100% - 24px);
+    margin-top: 12px;
+    padding: 12px 14px;
   }
 
   nav {
@@ -465,48 +497,53 @@ footer {
   }
 
   nav a {
-    font-size: 15px;
+    font-size: 13px;
+  }
+
+  main {
+    width: calc(100% - 28px);
   }
 
   .hero {
-    padding: 70px 15px 40px;
+    padding: 58px 0 32px;
   }
 
-  .hero p {
-    font-size: 18px;
-  }
-
-  .section-title {
-    font-size: 32px;
-  }
-
-  .category-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .match-container {
+  .game-grid {
     grid-template-columns: 1fr;
     gap: 20px;
   }
 
-  .vs {
-    font-size: 22px;
+  .art {
+    height: 190px;
+  }
+
+  .battle-grid {
+    grid-template-columns: 1fr 34px 1fr;
+    gap: 8px;
+  }
+
+  .candidate {
+    padding: 8px;
   }
 
   .candidate-visual {
-    min-height: 130px;
+    min-height: 125px;
+    font-size: 60px;
   }
 
-  .art-emoji {
-    font-size: 75px;
+  .vs {
+    font-size: 14px;
   }
 
-  .setup-box,
-  .result-box {
-    padding: 25px 18px;
+  .screen-panel {
+    padding: 22px 14px;
   }
 
-  .candidate-card h3 {
-    font-size: 21px;
+  .winner-emoji {
+    font-size: 100px;
+  }
+
+  .winner-name {
+    font-size: 36px;
   }
 }
