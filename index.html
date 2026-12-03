@@ -276,7 +276,8 @@
 
       if (nextRoundItems.length === 1) {
         winner = nextRoundItems[0];
-        document.getElementById("winnerEmoji").textContent = winner.emoji;
+        document.getElementById("winnerEmoji").innerHTML =
+  winner.image ? `<img src="${winner.image}" alt="${winner.name}">` : winner.emoji;
         document.getElementById("winnerName").textContent = winner.name;
         showScreen("resultScreen");
         return;
