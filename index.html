@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PICK YOUR ONE!</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Press+Start+2P&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <!-- HEADER -->
   <header class="site-header">
@@ -153,15 +156,39 @@
 
   <script>
     const datasets = {
-      food: [
-        ["🍕", "피자"], ["🍜", "라면"], ["🍗", "치킨"], ["🍔", "햄버거"],
-        ["🍣", "초밥"], ["🌮", "타코"], ["🍝", "파스타"], ["🥟", "만두"],
-        ["🍦", "아이스크림"], ["🍰", "케이크"], ["🍩", "도넛"], ["🍟", "감자튀김"],
-        ["🥘", "떡볶이"], ["🥞", "팬케이크"], ["🍙", "삼각김밥"], ["🥪", "샌드위치"],
-        ["🍖", "갈비"], ["🍛", "카레"], ["🧇", "와플"], ["🍱", "도시락"],
-        ["🥗", "샐러드"], ["🧀", "치즈"], ["🍤", "새우튀김"], ["🥐", "크루아상"],
-        ["🍧", "빙수"], ["🍪", "쿠키"], ["🌭", "핫도그"], ["🥓", "베이컨"],
-        ["🍲", "국밥"], ["🥨", "프레첼"], ["🧁", "컵케이크"], ["🍫", "초콜릿"]
+     food: [
+        ["🍕", "피자"],       // food01.png
+        ["🥘", "떡볶이"],     // food02.png
+        ["🍗", "치킨"],       // food03.png
+        ["🍜", "라면"],       // food04.png
+        ["🍝", "파스타"],     // food05.png
+        ["🍲", "국밥"],       // food06.png
+        ["🥓", "삼겹살"],     // food07.png
+        ["🍣", "초밥"],       // food08.png
+        ["🍢", "곱창"],       // food09.png
+        ["🌶️", "마라탕"],     // food10.png
+        ["🫕", "김치찌개"],   // food11.png
+        ["🍝", "짜장면"],     // food12.png
+        ["🍜", "쌀국수"],     // food13.png
+        ["🍗", "닭발"],       // food14.png
+        ["🍛", "돈까스"],     // food15.png
+        ["🥪", "샌드위치"],   // food16.png
+        ["🦀", "간장게장"],   // food17.png
+        ["🍜", "냉면"],       // food18.png
+        ["🍜", "칼국수"],     // food19.png
+        ["🌮", "타코"],       // food20.png
+        ["🍜", "짬뽕"],       // food21.png
+        ["🥩", "육회"],       // food22.png
+        ["🍖", "족발"],       // food23.png
+        ["🥩", "보쌈"],       // food24.png
+        ["🍔", "햄버거"],     // food25.png
+        ["🐙", "쭈꾸미볶음"], // food26.png
+        ["🍜", "우동"],       // food27.png
+        ["🍖", "제육볶음"],   // food28.png
+        ["🍲", "부대찌개"],   // food29.png
+        ["🍣", "연어덮밥"],   // food30.png
+        ["🍖", "갈비찜"],     // food31.png
+        ["🍙", "김밥"]        // food32.png
       ],
       team: [
         ["👻", "연락 두절형"], ["⏰", "마감 직전형"], ["🫥", "잠수형"], ["🗣️", "말만 많은 형"],
@@ -224,15 +251,25 @@
     }
 
     function startGame() {
+
       const pool = shuffleArray(datasets[currentCategory])
         .slice(0, selectedRound)
-        .map(item => ({
-  emoji: item[0],
-  name: item[1],
-  image: currentCategory === "team"
-    ? `images/team${String(datasets.team.indexOf(item) + 1).padStart(2, "0")}.png`
-    : null
-}));
+        .map(item => {
+          const idx = datasets[currentCategory].indexOf(item);
+          const num = String(idx + 1).padStart(2, "0");
+          const image =
+            currentCategory === "food"
+              ? `images/food${num}.png`
+              : currentCategory === "team"
+                ? `images/team${num}.png`
+                : null;
+
+          return {
+            emoji: item[0],
+            name: item[1],
+            image
+          };
+        });
 
       currentRoundItems = pool;
       nextRoundItems = [];
@@ -252,12 +289,10 @@
       const b = currentRoundItems[matchIndex * 2 + 1];
 
       document.getElementById("visualA").innerHTML =
-  a.image ? `<img src="${a.image}" alt="${a.name}">` : a.emoji;
-
+        a.image ? `<img src="${a.image}" alt="${a.name}">` : a.emoji;
       document.getElementById("nameA").textContent = a.name;
       document.getElementById("visualB").innerHTML =
-  b.image ? `<img src="${b.image}" alt="${b.name}">` : b.emoji;
-
+        b.image ? `<img src="${b.image}" alt="${b.name}">` : b.emoji;
       document.getElementById("nameB").textContent = b.name;
 
       document.getElementById("matchLabel").textContent = `${matchIndex + 1} / ${totalMatches}`;
@@ -277,7 +312,7 @@
       if (nextRoundItems.length === 1) {
         winner = nextRoundItems[0];
         document.getElementById("winnerEmoji").innerHTML =
-  winner.image ? `<img src="${winner.image}" alt="${winner.name}">` : winner.emoji;
+          winner.image ? `<img src="${winner.image}" alt="${winner.name}">` : winner.emoji;
         document.getElementById("winnerName").textContent = winner.name;
         showScreen("resultScreen");
         return;
@@ -297,4 +332,5 @@
     }
   </script>
 </body>
+
 </html>
