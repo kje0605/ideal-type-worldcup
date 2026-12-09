@@ -20,8 +20,8 @@
     </a>
     <nav>
       <a href="#" onclick="showHome(); return false;">HOME</a>
-      <a href="#food" onclick="showHome();">FOOD</a>
-      <a href="#team" onclick="showHome();">TEAM</a>
+      <a href="#food" onclick="openSetup('food'); return false;">FOOD</a>
+      <a href="#team" onclick="openSetup('team'); return false;">TEAM</a>
     </nav>
   </header>
 
@@ -156,7 +156,7 @@
 
   <script>
     const datasets = {
-     food: [
+      food: [
         ["🍕", "피자"],       // food01.png
         ["🥘", "떡볶이"],     // food02.png
         ["🍗", "치킨"],       // food03.png
